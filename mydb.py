@@ -16,7 +16,24 @@ student_record = """  CREATE TABLE STUDENT (
                                     AGE INT
                                     )"""
 
-cursor.execute(student_record)
+# cursor.execute(student_record)
+
+# database.close()
+
+# Inserting values in a database
+
+sql = """
+        
+        INSERT INTO STUDENT(NAME, BRANCH, ROLL, SECTION, AGE) 
+        VALUES (%s,%s,%s,%s,%s)
+        
+        """
+    
+val = ("anjeline","CSE","85","B", "19")
+
+cursor.execute(sql,val)
+
+database.commit()
 
 database.close()
 
